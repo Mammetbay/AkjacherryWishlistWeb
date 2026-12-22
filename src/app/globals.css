@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-jet-black: #090909;
+  --color-deep-burgundy: #481B2A;
+  --color-dark-wine: #35131E;
+  --color-pearl-white: #F2ECEB;
+  --color-silver: #C0C0C0;
+  --color-muted-grey: #777174;
+
+  --font-display: var(--font-bodoni-moda), "Bodoni Moda", Georgia, serif;
+  --font-editorial: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --font-bodoni-moda: "Bodoni Moda", Georgia, serif;
+  --font-cormorant-garamond: "Cormorant Garamond", Georgia, serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --bg-jet: #090909;
+  --accent-burgundy: #481B2A;
+  --accent-wine: #35131E;
+  --ink-pearl: #F2ECEB;
+  --ink-silver: #C0C0C0;
+  --ink-muted: #777174;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: var(--bg-jet);
+}
+
+body {
+  background-color: var(--bg-jet);
+  color: var(--ink-pearl);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #481B2A;
+  color: #F2ECEB;
+}
+
+/* Minimal dark luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #481B2A;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C0C0C0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.editorial-hairline {
+  background-color: rgba(192, 192, 192, 0.28);
+}
+
+.burgundy-hairline {
+  background-color: rgba(72, 27, 42, 0.9);
+}
+
+.silver-frame {
+  border: 1px solid rgba(192, 192, 192, 0.22);
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.95);
+}
+
+.silver-frame-featured {
+  border: 1px solid rgba(192, 192, 192, 0.45);
+  box-shadow:
+    0 0 0 6px rgba(9, 9, 9, 0.72),
+    0 0 0 7px rgba(72, 27, 42, 0.72),
+    0 32px 80px -28px rgba(0, 0, 0, 0.96);
+}
+
+@keyframes editorialFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hairlineReveal {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-hero-in {
+  animation: editorialFadeIn 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-in-delayed {
+  animation: editorialFadeIn 1000ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.animate-hero-in-late {
+  animation: editorialFadeIn 1000ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+}
+
+.animate-hairline {
+  transform-origin: center;
+  animation: hairlineReveal 900ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
